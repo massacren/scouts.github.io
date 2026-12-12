@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Vinewood — Гайд для скаута</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #050408;
+    --bg-light: #0a0910;
+    --title: #A99BC9;
+    --text: #ECE8F5;
+    --accent: #C9B8F0;
+    --muted: #7a728b;
+    --card: #0d0b14;
+    --border: rgba(201, 184, 240, 0.15);
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Декоративный фон */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -10%; left: -10%;
+    width: 50vw; height: 50vw;
+    background: radial-gradient(circle, rgba(201,184,240,0.03) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Хедер / Логотип */
+  header {
+    padding: 40px 5vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .logo-block {
+    text-align: center;
+    text-decoration: none;
+  }
+  
+  .logo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--title);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(201,184,240,0.2);
+    margin-bottom: 5px;
+    display: block;
+  }
+  .logo-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.8em;
+    text-transform: uppercase;
+  }
+
+  /* Главный экран (Hero) */
+  .hero {
+    padding: 100px 5vw;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    color: var(--title);
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--text);
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+  
+  .hero-rules {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-rule {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px 30px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 280px;
+    max-width: 400px;
+    text-align: left;
+  }
+  .hero-rule strong {
+    color: var(--accent);
+    display: block;
+    font-size: 20px;
+    margin-bottom: 6px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Навигация */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    background: rgba(5, 4, 8, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+  }
+  nav {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px 5vw;
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.2s;
+    opacity: 0.6;
+  }
+  nav a:hover { color: var(--accent); opacity: 1; }
+
+  /* Основной контент */
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 5vw;
+  }
+  
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-child { border-bottom: none; }
+  
+  .section-header {
+    margin-bottom: 40px;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--title);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 10px;
+  }
+  h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 40px; height: 1px;
+    background: var(--accent);
+  }
+
+  /* Карточки */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 12px;
+    transition: transform 0.3s, border-color 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,184,240,0.4);
+  }
+  .card h3 {
+    font-size: 16px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .card p {
+    font-size: 14px;
+    color: var(--text);
+    opacity: 0.8;
+    margin-bottom: 12px;
+  }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* Блок с процентами */
+  .income-block {
+    background: rgba(201, 184, 240, 0.1);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .income-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.2;
+    text-shadow: 0 0 10px rgba(201, 184, 240, 0.5);
+  }
+  .income-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .bullet {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .bullet .ico {
+    color: var(--accent);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Выделенные блоки */
+  .callout {
+    background: linear-gradient(90deg, rgba(201,184,240,0.08) 0%, transparent 100%);
+    border-left: 2px solid var(--accent);
+    padding: 24px 30px;
+    border-radius: 0 8px 8px 0;
+    margin: 30px 0;
+  }
+  .callout strong { color: var(--accent); font-weight: 500; }
+
+  /* Шаблоны сообщений */
+  .msg {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-line;
+    position: relative;
+  }
+  .msg .tag {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+
+  /* Теги площадок */
+  .platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .platforms span {
+    background: rgba(201,184,240,0.05);
+    border: 1px solid var(--border);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Футер */
+  footer {
+    padding: 40px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* Печать */
+  @media print {
+    body { background: #000; }
+    .nav-wrap { display: none; }
+    .card, .msg { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ШАПКА С ЛОГОТИПОМ -->
+<header>
+  <div class="logo-block">
+    <span class="logo-title">SV</span>
+    <span class="logo-sub">STUDIO VINEWOOD</span>
+  </div>
+</header>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<div class="hero">
+  <h1>Гайд для скаута</h1>
+  <p>Прежде чем читать дальше — пойми две вещи. Это самое главное во всём гайде.</p>
+  
+  <div class="hero-rules">
+    <div class="hero-rule">
+      <strong>01</strong>
+      Это не темка, это полноценная работа на удалёнке.
+    </div>
+    <div class="hero-rule">
+      <strong>02</strong>
+      Найти человека > привести на собеседование. Ты не тренер и не куратор.
+    </div>
+  </div>
+</div>
+
+<!-- НАВИГАЦИЯ -->
+<div class="nav-wrap">
+  <nav>
+    <a href="#earn">Заработок</a>
+    <a href="#offer">Оффер</a>
+    <a href="#sources">Источники</a>
+    <a href="#why">Ошибки</a>
+    <a href="#templates">Шаблоны</a>
+    <a href="#platforms">Площадки</a>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ЗАРАБОТОК -->
+  <section id="earn">
+    <div class="section-header">
+      <h2>Как ты зарабатываешь</h2>
+    </div>
+    <p style="margin-bottom: 30px; opacity: 0.8;">Кандидат дошёл до собеса → вышел на первую смену → ты получил выплату.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>🎥 Модель</h3>
+        <p>Девушка для прямых эфиров.</p>
+        
+        <div class="income-block">
+          <div class="income-value">10%</div>
+          <div class="income-label">с дохода</div>
+        </div>
+        
+        <p style="font-size: 12px; color: var(--muted); margin-top: auto;">За каждую смену. Возможно в будущем — $6 фикс с каждой смены.</p>
+      </div>
+      
+      <div class="card">
+        <h3>🤝 Агент</h3>
+        <p>Человек, который хочет делать то же, что и ты.</p>
+        
+        <div class="income-block">
+          <div class="income-value">$25</div>
+          <div class="income-label">фикс</div>
+        </div>
+        
+        <p style="font-size: 12px; color: var(--muted); margin-top: auto;">$25 фикс дополнительно после первой выплаты модели.</p>
+      </div>
+      
+      <div class="card">
+        <h3>🗣️ Оператор</h3>
+        <p>Ведёт эфир и общается со зрителями.</p>
+        
+        <div class="income-block">
+          <div class="income-value">3%</div>
+          <div class="income-label">с дохода</div>
+        </div>
+        
+        <p style="font-size: 12px; color: var(--muted); margin-top: auto;">За каждую смену.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Задание.</strong> Выбери один тип кандидата, с которого начнёшь.
+    </div>
+  </section>
+
+  <!-- ОФФЕР -->
+  <section id="offer">
+    <div class="section-header">
+      <h2>Что ты предлагаешь</h2>
+    </div>
+    <p style="margin-bottom: 30px; opacity: 0.8;">Прежде чем искать людей — ты должен сам понять, что предлагаешь. Если ты не понимаешь — кандидат почувствует это сразу.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>🎥 Если ищешь модель</h3>
+        <div class="bullet"><span class="ico">✦</span><span>Удалённая работа из любой точки мира.</span></div>
+        <div class="bullet"><span class="ico">✦</span><span>Прямые эфиры для зарубежной аудитории — флирт, общение, в рамках закона.</span></div>
+        <div class="bullet"><span class="ico">✦</span><span>Без интима, без обнажения.</span></div>
+        <div class="bullet"><span class="ico">✦</span><span>Студия подключается удалённо, обучает и ведёт полностью.</span></div>
+        <div class="bullet"><span class="ico">✦</span><span>Выплата — еженедельно.</span></div>
+      </div>
+      <div class="card">
+        <h3>🤝 Если ищешь агента</h3>
+        <div class="bullet"><span class="ico">✦</span><span>Партнёрская программа — находишь людей для онлайн-студии, получаешь выплату за каждого, кто привёл свою первую модель.</span></div>
+        <div class="bullet"><span class="ico">✦</span><span>Удалённо, свободный график, обучение есть.</span></div>
+        <div class="callout" style="margin-top: 20px; padding: 16px 20px;">
+          <strong>Задание:</strong> Напиши своими словами в 2–3 предложения, что ты предлагаешь. Не копируй текст, именно своими словами.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ИСТОЧНИКИ -->
+  <section id="sources">
+    <div class="section-header">
+      <h2>Где брать людей</h2>
+    </div>
+    <p style="margin-bottom: 30px; opacity: 0.8;">Не ищи идеальный канал. Его нет. Есть каналы, которые работают — и ты найдёшь свой только через практику.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>💼 Job-площадки</h3>
+        <p>hh.ru, Работа.ру, OLX, Авито. Раздел «удалённая работа» или «подработка». Живой текст, без спама.</p>
+      </div>
+      <div class="card">
+        <h3>💬 Telegram</h3>
+        <p>Чаты и каналы «ищу работу», «вакансии», «подработка». Смотри, кто пишет «ищу удалённо».</p>
+      </div>
+      <div class="card">
+        <h3>💘 Дейтинги (для моделей)</h3>
+        <p>Tinder, Mamba, Badoo, Бибинто, Дайвинчик, Ашка. Аккуратно, без агрессии.</p>
+      </div>
+      <div class="card">
+        <h3>📱 ВКонтакте</h3>
+        <p>Группы «ищу работу», доски объявлений, тематические сообщества.</p>
+      </div>
+      <div class="card">
+        <h3>🔁 Знакомые знакомых</h3>
+        <p>Попроси тех, кому написал, порекомендовать тебя дальше.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 30px;">
+      <strong>⚡ Запомни одно число: 30.</strong> Минимум 30 диалогов в день. Не сообщений — диалогов. Меньше 30 — результата не будет. Это просто факт.
+    </div>
+  </section>
+
+  <!-- ОШИБКИ -->
+  <section id="why">
+    <div class="section-header">
+      <h2>Почему не идёт</h2>
+    </div>
+    
+    <div class="grid">
+      <div class="card">
+        <h3>❌ Пишешь мало</h3>
+        <p>5–10 сообщений в день — это хобби, не работа. Нужно 30+ диалогов ежедневно. Результат — это математика, не везение.</p>
+      </div>
+      <div class="card">
+        <h3>❌ Ждёшь идеального кандидата</h3>
+        <p>Его нет. Пиши всем подходящим — система сама отфильтрует.</p>
+      </div>
+      <div class="card">
+        <h3>❌ Сдаёшься после 1–2 отказов</h3>
+        <p>На 10 диалогов 1–2 заинтересованных — это хороший результат. Не зацепило — следующий, без обид.</p>
+      </div>
+      <div class="card">
+        <h3>❌ Берёшься за несколько офферов сразу</h3>
+        <p>Один оффер → разобрался → результат → потом расширяйся. Расщепление убивает фокус.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ШАБЛОНЫ -->
+  <section id="templates">
+    <div class="section-header">
+      <h2>Шаблоны сообщений</h2>
+    </div>
+    <p style="margin-bottom: 30px; opacity: 0.8;">Стартовые сообщения для рассылки (no-nude). Не копируй тупо — закинь в нейросеть, попроси оставить суть, но текст переделать.</p>
+
+    <div class="msg">
+      <span class="tag">Вариант 1</span>
+      Приветик! ✨ Случайно увидела твой профиль, решила спросить. Я сейчас ищу девчонок на подмену для ведения трансляций (пока я в отпуске). Это обычные эфиры, без всякой жести и раздеваний, я сама там давно. По деньгам выходит очень прилично (от 150к). Если хочешь узнать подробности, маякни, всё расскажу)
+    </div>
+    <div class="msg">
+      <span class="tag">Вариант 2</span>
+      Приветик 💕 увидела тебя и решила написать. В общем, мне нужны девочки на трансляции, пока меня не будет. ЗП от 1500$. Сразу скажу, это не вебкам и так далее. Я сама там работаю, всё норм. Если интересно — обсудим детали?
+    </div>
+    <div class="msg">
+      <span class="tag">Вариант 3</span>
+      Привет-привет! 👋 Ищу девочек для проведения эфиров, нужны девочки на моё место, пока я отдыхаю. Сразу говорю: это не вебкам и ничего подобного. Оплата от 2000$ в месяц. Работа несложная, я сама в этой сфере. Если интересно — пиши, поболтаем)
+    </div>
+  </section>
+
+  <!-- ПЛОЩАДКИ -->
+  <section id="platforms">
+    <div class="section-header">
+      <h2>Площадки</h2>
+    </div>
+
+    <div class="card" style="margin-bottom: 20px;">
+      <h3>No-nude</h3>
+      <p>Трово, Кик, Бусти, Биго, Танго и др.</p>
+    </div>
+
+    <div class="card" style="margin-bottom: 20px;">
+      <h3>Nude</h3>
+      <p>Основные площадки, с которыми работаем:</p>
+      <div class="platforms">
+        <span>Chaturbate</span>
+        <span>StripChat</span>
+        <span>Cam4</span>
+        <span>Bongacams</span>
+        <span>Camsoda</span>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top: 30px;">
+      <div class="card">
+        <h3>Если модель спрашивает: «А за что тогда так много платят, если это не вебкам?»</h3>
+        <p>Скажи, что мы работаем с площадками, где сидят богатые люди, которые хотят расслабиться и отдохнуть, просто пообщаться с красивой девушкой, хотят внимания.</p>
+        <p style="margin-top: 12px;">Прикол в том, что я работаю в агентстве, где я и другие девочки зарабатывают на общении с очень богатыми людьми, которые сидят на таких сайтах. Просто есть разные виды стримов: один включает полностью стрим с показом шоу (nude), а другой (no-nude), где девочки просто общаются.</p>
+      </div>
+      <div class="card">
+        <h3>«А что делать-то надо?»</h3>
+        <p>Смотрите, смысл в том, что вы просто сидите и болтаете с западной аудиторией — как делают все популярные блогеры. Только фишка в том, что сейчас очень большой тренд у Запада на людей из СНГ: им очень интересно узнать, как мы живём, наши традиции, стиль, общение — поэтому и онлайн большой. А также человеку будет приятно смотреть на прекрасное личико милой девушки 😊</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  STUDIO VINEWOOD
+</footer>
+
+</body>
+</html>
